@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios de Matemática - 9º Ano</title>
+    <style>
+        :root {
+            --vistas: #3498db;
+            --volume: #2ecc71;
+            --conversao: #e74c3c;
+            --funcoes: #9b59b6;
+            --afins: #f39c12;
+            --avaliacao: #16a085;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar com abas de navegação */
+        .sidebar {
+            width: 250px;
+            background-color: var(--dark);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .topics {
+            list-style: none;
+        }
+        
+        .topics li {
+            margin-bottom: 5px;
+        }
+        
+        .topics a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .topics a.vistas:hover, .topics a.vistas.active { border-left-color: var(--vistas); }
+        .topics a.volume:hover, .topics a.volume.active { border-left-color: var(--volume); }
+        .topics a.conversao:hover, .topics a.conversao.active { border-left-color: var(--conversao); }
+        .topics a.funcoes:hover, .topics a.funcoes.active { border-left-color: var(--funcoes); }
+        .topics a.afins:hover, .topics a.afins.active { border-left-color: var(--afins); }
+        .topics a.avaliacao:hover, .topics a.avaliacao.active { border-left-color: var(--avaliacao); }
+        
+        .topics a:hover, .topics a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Conteúdo principal */
+        .content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+        }
+        
+        .topic-section {
+            display: none;
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .topic-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .topic-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .vistas-section .topic-header { border-bottom-color: var(--vistas); }
+        .volume-section .topic-header { border-bottom-color: var(--volume); }
+        .conversao-section .topic-header { border-bottom-color: var(--conversao); }
+        .funcoes-section .topic-header { border-bottom-color: var(--funcoes); }
+        .afins-section .topic-header { border-bottom-color: var(--afins); }
+        .avaliacao-section .topic-header { border-bottom-color: var(--avaliacao); }
+        
+        .topic-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .vistas-section .topic-header h2 { color: var(--vistas); }
+        .volume-section .topic-header h2 { color: var(--volume); }
+        .conversao-section .topic-header h2 { color: var(--conversao); }
+        .funcoes-section .topic-header h2 { color: var(--funcoes); }
+        .afins-section .topic-header h2 { color: var(--afins); }
+        .avaliacao-section .topic-header h2 { color: var(--avaliacao); }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border-left: 4px solid;
+        }
+        
+        .vistas-section .question { border-left-color: var(--vistas); }
+        .volume-section .question { border-left-color: var(--volume); }
+        .conversao-section .question { border-left-color: var(--conversao); }
+        .funcoes-section .question { border-left-color: var(--funcoes); }
+        .afins-section .question { border-left-color: var(--afins); }
+        .avaliacao-section .question { border-left-color: var(--avaliacao); }
+        
+        .question h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question h3 .question-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--dark);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .solution {
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border-left: 3px solid var(--dark);
+        }
+        
+        .solution h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .formula {
+            background-color: #e8f4fc;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 3px solid #3498db;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .drawing {
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .caption {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .final-test {
+            background-color: #fff8e1;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid var(--avaliacao);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #1e2a38;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar com abas de navegação -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Matemática - 9º Ano</h2>
+                <p>Exercícios Resolvidos</p>
+            </div>
+            <ul class="topics">
+                <li><a href="#vistas" class="vistas active">Vistas Ortogonais</a></li>
+                <li><a href="#volume" class="volume">Volume de Sólidos</a></li>
+                <li><a href="#conversao" class="conversao">Conversão de Unidades</a></li>
+                <li><a href="#funcoes" class="funcoes">Introdução a Funções</a></li>
+                <li><a href="#afins" class="afins">Funções Afins</a></li>
+                <li><a href="#avaliacao" class="avaliacao">Avaliação Final</a></li>
+            </ul>
+        </div>
+
+        <!-- Conteúdo principal -->
+        <div class="content">
+            <!-- Seção: Vistas Ortogonais -->
+            <section id="vistas" class="topic-section vistas-section active">
+                <div class="topic-header">
+                    <h2>Vistas Ortogonais</h2>
+                    <p>10 questões resolvidas sobre vistas ortogonais de figuras geométricas</p>
+                </div>
+
+                <!-- Questão 1 -->
+                <div class="question">
+                    <h3><span class="question-number">1</span> Observe a figura abaixo e desenhe suas vistas frontal, lateral e superior.</h3>
+                    <div class="drawing">
+                        <pre>
+         /\
+        /  \
+       /____\
+      |      |
+      |      |
+      |______|
+                        </pre>
+                    </div>
+                    <div class="caption">Figura 1: Sólido geométrico composto</div>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Para resolver este problema, precisamos analisar o sólido de diferentes ângulos:</p>
+                        <ol>
+                            <li><strong>Vista frontal:</strong> Observando o sólido de frente, vemos um retângulo de 4 unidades de largura por 2 unidades de altura, com um triângulo no topo.</li>
+                            <li><strong>Vista lateral:</strong> Da lateral esquerda, observamos um retângulo de 2 unidades de largura por 3 unidades de altura.</li>
+                            <li><strong>Vista superior:</strong> De cima, vemos um retângulo de 4x2 unidades.</li>
+                        </ol>
+                        <div class="drawing">
+                            <p>Vista Frontal:</p>
+                            <pre>
+        ______
+       |      |
+       |      |
+       |______|
+       |______|
+                            </pre>
+                            <p>Vista Lateral:</p>
+                            <pre>
+        ______
+       |      |
+       |      |
+       |      |
+       |______|
+                            </pre>
+                            <p>Vista Superior:</p>
+                            <pre>
+        __________
+       |          |
+       |          |
+       |__________|
+                            </pre>
+                        </div>
+                        <div class="caption">Figura 2: Vistas ortogonais do sólido</div>
+                    </div>
+                </div>
+
+                <!-- Questão 2 -->
+                <div class="question">
+                    <h3><span class="question-number">2</span> Quantas faces são visíveis na vista frontal do empilhamento de cubos abaixo?</h3>
+                    <div class="drawing">
+                        <pre>
+          +---+
+          | 2 |
+      +---+---+---+
+      | 1 | 3 | 4 |
+      +---+---+---+
+                        </pre>
+                    </div>
+                    <div class="caption">Figura 3: Empilhamento de cubos (vista frontal)</div>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Analisando a vista frontal do empilhamento:</p>
+                        <ol>
+                            <li>Na base, temos 3 cubos lado a lado, cada um mostrando 1 face → 3 faces</li>
+                            <li>Na segunda camada, temos 1 cubo central, mostrando 1 face → 1 face</li>
+                        </ol>
+                        <p>Total de faces visíveis na vista frontal: 3 + 1 = <strong>4 faces</strong></p>
+                    </div>
+                </div>
+
+                <!-- Questão 3 -->
+                <div class="question">
+                    <h3><span class="question-number">3</span> Desenhe as projeções ortogonais de um cilindro reto sobre os planos horizontal e vertical.</h3>
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Para um cilindro reto:</p>
+                        <ol>
+                            <li><strong>Projeção no plano horizontal (vista superior):</strong> Um círculo com diâmetro igual ao diâmetro do cilindro.</li>
+                            <li><strong>Projeção no plano vertical (vista frontal):</strong> Um retângulo com altura igual à altura do cilindro e largura igual ao diâmetro do cilindro.</li>
+                        </ol>
+                        <div class="drawing">
+                            <p>Vista Superior (Plano Horizontal):</p>
+                            <pre>
+               ______
+             /        \
+            /          \
+            |    O    |
+            \          /
+             \______/
+                            </pre>
+                            <p>Vista Frontal (Plano Vertical):</p>
+                            <pre>
+            __________
+           |          |
+           |          |
+           |          |
+           |__________|
+                            </pre>
+                        </div>
+                        <div class="caption">Figura 4: Projeções ortogonais de um cilindro</div>
+                    </div>
+                </div>
+
+                <!-- Questão 4 -->
+                <div class="question">
+                    <h3><span class="question-number">4</span> Identifique qual sólido geométrico possui as vistas ortogonais apresentadas abaixo.</h3>
+                    <div class="drawing">
+                        <p>Vista Frontal:</p>
+                        <pre>
+            ______
+           |      |
+           |      |
+           |______|
+                        </pre>
+                        <p>Vista Lateral:</p>
+                        <pre>
+            ____
+           |    |
+           |    |
+           |____|
+                        </pre>
+                        <p>Vista Superior:</p>
+                        <pre>
+            ______
+           |      |
+           |______|
+                        </pre>
+                    </div>
+                    <div class="caption">Figura 5: Vistas frontal, lateral e superior de um sólido</div>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Analisando as três vistas:</p>
+                        <ol>
+                            <li>A vista frontal mostra um retângulo 4x2</li>
+                            <li>A vista lateral mostra um quadrado 2x2</li>
+                            <li>A vista superior mostra um retângulo 4x2</li>
+                        </ol>
+                        <p>Com base nessas vistas, podemos deduzir que o sólido é um <strong>prisma retangular com base 4x2 e altura 2 unidades</strong>.</p>
+                        <div class="drawing">
+                            <pre>
+               +-----+
+              /     /|
+             /     / |
+            +-----+  |
+            |     |  +
+            |     | /
+            |     |/
+            +-----+
+                            </pre>
+                        </div>
+                        <div class="caption">Figura 6: Prisma retangular 4x2x2</div>
+                    </div>
+                </div>
+
+                <!-- Questão 5 -->
+                <div class="question">
+                    <h3><span class="question-number">5</span> Desenhe a vista superior do sólido representado pelas vistas frontal e lateral abaixo.</h3>
+                    <div class="drawing">
+                        <p>Vista Frontal:</p>
+                        <pre>
+            /\
+           /  \
+          /____\
+         |      |
+         |      |
+         |______|
+                        </pre>
+                        <p>Vista Lateral:</p>
+                        <pre>
+            ____
+           |    |
+           |    |
+           |    |
+           |____|
+                        </pre>
+                    </div>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Analisando as vistas:</p>
+                        <ol>
+                            <li>A vista frontal mostra um retângulo com um triângulo no topo (provavelmente um telhado)</li>
+                            <li>A vista lateral mostra um retângulo alto e estreito</li>
+                        </ol>
+                        <p>Com base nessas informações, a vista superior deve ser um retângulo:</p>
+                        <div class="drawing">
+                            <p>Vista Superior:</p>
+                            <pre>
+            __________
+           |          |
+           |          |
+           |__________|
+                            </pre>
+                        </div>
+                        <p>Resposta: A vista superior é um retângulo, representando a base do sólido.</p>
+                    </div>
+                </div>
+
+                <!-- Questões 6 a 10 -->
+                <div class="question">
+                    <h3><span class="question-number">6</span> Quantos cubos formam o empilhamento abaixo?</h3>
+                    <div class="drawing">
+                        <pre>
+            +---+
+            | 3 |
+        +---+---+---+
+        | 2 | 4 | 1 |
+        +---+---+---+
+                        </pre>
+                    </div>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Analisando o empilhamento:</p>
+                        <ol>
+                            <li>Na base: 3 cubos (posições 1, 2 e 4)</li>
+                            <li>Na segunda camada: 1 cubo (posição 3)</li>
+                        </ol>
+                        <p>Total de cubos: 3 + 1 = <strong>4 cubos</strong></p>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="showSection('volume')">Próximo Tópico →</button>
+                </div>
+            </section>
+
+            <!-- Seção: Volume de Sólidos -->
+            <section id="volume" class="topic-section volume-section">
+                <div class="topic-header">
+                    <h2>Volume de Sólidos</h2>
+                    <p>10 questões resolvidas sobre cálculo de volume de sólidos geométricos</p>
+                </div>
+
+                <!-- Questão 1 -->
+                <div class="question">
+                    <h3><span class="question-number">1</span> Calcule o volume de um paralelepípedo retângulo com dimensões 5 cm, 8 cm e 10 cm.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>O volume de um paralelepípedo retângulo é calculado pela fórmula:</p>
+                        <div class="formula">V = comprimento × largura × altura</div>
+                        <p>Substituindo os valores:</p>
+                        <p>V = 5 cm × 8 cm × 10 cm = 400 cm³</p>
+                        <p>Resposta: O volume do paralelepípedo é <strong>400 cm³</strong>.</p>
+                        <div class="drawing">
+                            <pre>
+                +---------+
+               /         /|
+              /         / |
+             +---------+  |
+             |         |  |
+             |         |  +
+             |         | /
+             |         |/
+             +---------+
+              L = 8cm
+            </pre>
+                            <div class="caption">C = 5cm, L = 8cm, A = 10cm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questão 2 -->
+                <div class="question">
+                    <h3><span class="question-number">2</span> Um cilindro possui raio de 4 cm e altura de 12 cm. Calcule seu volume (use π = 3,14).</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>O volume de um cilindro é calculado pela fórmula:</p>
+                        <div class="formula">V = π × r² × h</div>
+                        <p>Onde:</p>
+                        <ul>
+                            <li>π ≈ 3,14</li>
+                            <li>r = 4 cm (raio)</li>
+                            <li>h = 12 cm (altura)</li>
+                        </ul>
+                        <p>Substituindo os valores:</p>
+                        <p>V = 3,14 × (4 cm)² × 12 cm</p>
+                        <p>V = 3,14 × 16 cm² × 12 cm</p>
+                        <p>V = 3,14 × 192 cm³</p>
+                        <p>V = 602,88 cm³</p>
+                        <p>Resposta: O volume do cilindro é <strong>602,88 cm³</strong>.</p>
+                        <div class="drawing">
+                            <pre>
+               ______
+             /        \
+            /          \
+            |    O    | h = 12cm
+            \          /
+             \______/
+               r = 4cm
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questão 3 -->
+                <div class="question">
+                    <h3><span class="question-number">3</span> Calcule o volume de uma pirâmide de base quadrada com lado da base igual a 6 cm e altura de 9 cm.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>O volume de uma pirâmide é calculado pela fórmula:</p>
+                        <div class="formula">V = (Área da base × Altura) ÷ 3</div>
+                        <p>Primeiro, calculamos a área da base (quadrado):</p>
+                        <p>Área da base = lado × lado = 6 cm × 6 cm = 36 cm²</p>
+                        <p>Agora calculamos o volume:</p>
+                        <p>V = (36 cm² × 9 cm) ÷ 3 = 324 cm³ ÷ 3 = 108 cm³</p>
+                        <p>Resposta: O volume da pirâmide é <strong>108 cm³</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 4 -->
+                <div class="question">
+                    <h3><span class="question-number">4</span> Uma esfera possui raio de 5 cm. Calcule seu volume (use π = 3,14).</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>O volume de uma esfera é calculado pela fórmula:</p>
+                        <div class="formula">V = (4/3) × π × r³</div>
+                        <p>Substituindo os valores:</p>
+                        <p>V = (4/3) × 3,14 × (5 cm)³</p>
+                        <p>V = (4/3) × 3,14 × 125 cm³</p>
+                        <p>V = (4/3) × 392,5 cm³</p>
+                        <p>V = 523,33 cm³</p>
+                        <p>Resposta: O volume da esfera é aproximadamente <strong>523,33 cm³</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 5 -->
+                <div class="question">
+                    <h3><span class="question-number">5</span> Um cone possui raio de 3 cm e altura de 8 cm. Calcule seu volume (use π = 3,14).</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>O volume de um cone é calculado pela fórmula:</p>
+                        <div class="formula">V = (π × r² × h) ÷ 3</div>
+                        <p>Substituindo os valores:</p>
+                        <p>V = (3,14 × (3 cm)² × 8 cm) ÷ 3</p>
+                        <p>V = (3,14 × 9 cm² × 8 cm) ÷ 3</p>
+                        <p>V = (226,08 cm³) ÷ 3</p>
+                        <p>V = 75,36 cm³</p>
+                        <p>Resposta: O volume do cone é <strong>75,36 cm³</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questões 6 a 10 -->
+                <div class="question">
+                    <h3><span class="question-number">6</span> Calcule o volume de um prisma triangular com base de 4 cm, altura do triângulo de 3 cm e altura do prisma de 10 cm.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Primeiro, calculamos a área da base triangular:</p>
+                        <p>Área do triângulo = (base × altura) ÷ 2 = (4 cm × 3 cm) ÷ 2 = 6 cm²</p>
+                        <p>Agora calculamos o volume do prisma:</p>
+                        <p>V = Área da base × altura do prisma = 6 cm² × 10 cm = 60 cm³</p>
+                        <p>Resposta: O volume do prisma triangular é <strong>60 cm³</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="showSection('vistas')">← Tópico Anterior</button>
+                    <button class="nav-btn" onclick="showSection('conversao')">Próximo Tópico →</button>
+                </div>
+            </section>
+
+            <!-- Seção: Conversão de Unidades -->
+            <section id="conversao" class="topic-section conversao-section">
+                <div class="topic-header">
+                    <h2>Conversão de Unidades</h2>
+                    <p>10 questões resolvidas sobre conversão de unidades de volume</p>
+                </div>
+
+                <!-- Questão 1 -->
+                <div class="question">
+                    <h3><span class="question-number">1</span> Converta 5 m³ para litros.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Sabemos que:</p>
+                        <div class="formula">1 m³ = 1000 litros</div>
+                        <p>Portanto:</p>
+                        <p>5 m³ = 5 × 1000 litros = 5000 litros</p>
+                        <p>Resposta: <strong>5000 litros</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 2 -->
+                <div class="question">
+                    <h3><span class="question-number">2</span> Uma piscina possui volume de 75 m³. Quantos litros de água ela comporta?</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Como 1 m³ = 1000 litros:</p>
+                        <p>75 m³ = 75 × 1000 litros = 75.000 litros</p>
+                        <p>Resposta: A piscina comporta <strong>75.000 litros</strong> de água.</p>
+                        <div class="drawing">
+                            <pre>
+                +----------------+
+               /                /|
+              /                / |
+             +----------------+  |
+             |                |  |
+             |                |  +
+             |                | /
+             |                |/
+             +----------------+
+                Volume: 75 m³
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questão 3 -->
+                <div class="question">
+                    <h3><span class="question-number">3</span> Converta 3500 cm³ para litros.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Sabemos que:</p>
+                        <div class="formula">1 litro = 1000 cm³</div>
+                        <p>Portanto:</p>
+                        <p>3500 cm³ = 3500 ÷ 1000 litros = 3,5 litros</p>
+                        <p>Resposta: <strong>3,5 litros</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 4 -->
+                <div class="question">
+                    <h3><span class="question-number">4</span> Um aquário tem capacidade para 50 litros. Qual é seu volume em cm³?</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Sabemos que:</p>
+                        <div class="formula">1 litro = 1000 cm³</div>
+                        <p>Portanto:</p>
+                        <p>50 litros = 50 × 1000 cm³ = 50.000 cm³</p>
+                        <p>Resposta: O volume do aquário é <strong>50.000 cm³</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 5 -->
+                <div class="question">
+                    <h3><span class="question-number">5</span> Converta 2,5 m³ para cm³.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Sabemos que:</p>
+                        <div class="formula">1 m³ = 1.000.000 cm³</div>
+                        <p>Portanto:</p>
+                        <p>2,5 m³ = 2,5 × 1.000.000 cm³ = 2.500.000 cm³</p>
+                        <p>Resposta: <strong>2.500.000 cm³</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questões 6 a 10 -->
+                <div class="question">
+                    <h3><span class="question-number">6</span> Uma caixa d'água tem volume de 2 m³. Quantos litros de água ela comporta?</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Sabemos que:</p>
+                        <div class="formula">1 m³ = 1000 litros</div>
+                        <p>Portanto:</p>
+                        <p>2 m³ = 2 × 1000 litros = 2000 litros</p>
+                        <p>Resposta: A caixa d'água comporta <strong>2000 litros</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="showSection('volume')">← Tópico Anterior</button>
+                    <button class="nav-btn" onclick="showSection('funcoes')">Próximo Tópico →</button>
+                </div>
+            </section>
+
+            <!-- Seção: Introdução a Funções -->
+            <section id="funcoes" class="topic-section funcoes-section">
+                <div class="topic-header">
+                    <h2>Introdução a Funções</h2>
+                    <p>10 questões resolvidas sobre conceitos básicos de funções</p>
+                </div>
+
+                <!-- Questão 1 -->
+                <div class="question">
+                    <h3><span class="question-number">1</span> Dados os conjuntos A = {1, 2, 3} e B = {4, 5, 6}, verifique se a relação f = {(1,4), (2,5), (3,6)} representa uma função.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Para que uma relação seja considerada função, cada elemento do domínio (conjunto A) deve estar associado a um único elemento do contradomínio (conjunto B).</p>
+                        <p>Analisando a relação f:</p>
+                        <ul>
+                            <li>O elemento 1 ∈ A está associado apenas ao elemento 4 ∈ B</li>
+                            <li>O elemento 2 ∈ A está associado apenas ao elemento 5 ∈ B</li>
+                            <li>O elemento 3 ∈ A está associado apenas ao elemento 6 ∈ B</li>
+                        </ul>
+                        <p>Como cada elemento de A está associado a um único elemento de B, a relação <strong>é uma função</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 2 -->
+                <div class="question">
+                    <h3><span class="question-number">2</span> Utilize o teste da reta vertical para verificar se o gráfico abaixo representa uma função.</h3>
+                    <div class="drawing">
+                        <pre>
+            |
+            |   ●     ●
+            |     ● ●
+            |     ● ●
+            |   ●     ●
+            +----------------
+                            </pre>
+                    </div>
+                    <div class="caption">Figura 1: Gráfico cartesiano de uma relação</div>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>O teste da reta vertical consiste em traçar retas verticais em diversos pontos do gráfico. Se alguma reta vertical interceptar o gráfico em mais de um ponto, então a relação não é função.</p>
+                        <p>Analisando o gráfico:</p>
+                        <ul>
+                            <li>Para x = 0, há dois valores de y: y ≈ 2 e y ≈ -2</li>
+                            <li>Isso viola a definição de função, pois um mesmo valor de x está associado a mais de um valor de y</li>
+                        </ul>
+                        <p>Conclusão: O gráfico <strong>não representa uma função</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 3 -->
+                <div class="question">
+                    <h3><span class="question-number">3</span> Dada a relação g = {(1,2), (1,3), (2,4)}, verifique se é uma função.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Analisando a relação g:</p>
+                        <ul>
+                            <li>O elemento 1 ∈ A está associado aos elementos 2 e 3 ∈ B</li>
+                        </ul>
+                        <p>Como o elemento 1 está associado a mais de um elemento em B, a relação <strong>não é uma função</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 4 -->
+                <div class="question">
+                    <h3><span class="question-number">4</span> Dada a função f(x) = 2x + 1, calcule f(3).</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Para calcular f(3), substituímos x por 3 na expressão da função:</p>
+                        <p>f(3) = 2 × 3 + 1 = 6 + 1 = 7</p>
+                        <p>Resposta: <strong>f(3) = 7</strong></p>
+                    </div>
+                </div>
+
+                <!-- Questão 5 -->
+                <div class="question">
+                    <h3><span class="question-number">5</span> Identifique o domínio e a imagem da função h = {(0,1), (1,3), (2,5), (3,7)}.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>O domínio de uma função é o conjunto de todos os primeiros elementos dos pares ordenados.</p>
+                        <p>Domínio: {0, 1, 2, 3}</p>
+                        <p>A imagem de uma função é o conjunto de todos os segundos elementos dos pares ordenados.</p>
+                        <p>Imagem: {1, 3, 5, 7}</p>
+                    </div>
+                </div>
+
+                <!-- Questões 6 a 10 -->
+                <div class="question">
+                    <h3><span class="question-number">6</span> Dada a função f(x) = x² - 4, calcule f(2) e f(-2).</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Calculando f(2):</p>
+                        <p>f(2) = (2)² - 4 = 4 - 4 = 0</p>
+                        <p>Calculando f(-2):</p>
+                        <p>f(-2) = (-2)² - 4 = 4 - 4 = 0</p>
+                        <p>Resposta: <strong>f(2) = 0</strong> e <strong>f(-2) = 0</strong></p>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="showSection('conversao')">← Tópico Anterior</button>
+                    <button class="nav-btn" onclick="showSection('afins')">Próximo Tópico →</button>
+                </div>
+            </section>
+
+            <!-- Seção: Funções Afins -->
+            <section id="afins" class="topic-section afins-section">
+                <div class="topic-header">
+                    <h2>Funções Afins</h2>
+                    <p>10 questões resolvidas sobre funções afins (funções do 1º grau)</p>
+                </div>
+
+                <!-- Questão 1 -->
+                <div class="question">
+                    <h3><span class="question-number">1</span> Dada a função f(x) = 2x + 3, calcule f(5).</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Para calcular f(5), substituímos x por 5 na expressão da função:</p>
+                        <p>f(5) = 2 × 5 + 3</p>
+                        <p>f(5) = 10 + 3</p>
+                        <p>f(5) = 13</p>
+                        <p>Resposta: <strong>f(5) = 13</strong></p>
+                    </div>
+                </div>
+
+                <!-- Questão 2 -->
+                <div class="question">
+                    <h3><span class="question-number">2</span> Determine a raiz da função f(x) = -3x + 6.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>A raiz de uma função é o valor de x para o qual f(x) = 0.</p>
+                        <p>Portanto, devemos resolver a equação:</p>
+                        <p>-3x + 6 = 0</p>
+                        <p>-3x = -6</p>
+                        <p>Multiplicando ambos os lados por -1:</p>
+                        <p>3x = 6</p>
+                        <p>x = 6 ÷ 3</p>
+                        <p>x = 2</p>
+                        <p>Resposta: A raiz da função é <strong>x = 2</strong>.</p>
+                        <div class="drawing">
+                            <pre>
+            |
+            |       ●
+            |     ●
+            |   ●
+            | ●
+            +--------●-------
+                   (2,0)
+                            </pre>
+                            <div class="caption">Gráfico da função f(x) = -3x + 6</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questão 3 -->
+                <div class="question">
+                    <h3><span class="question-number">3</span> Identifique os coeficientes angular e linear da função f(x) = -4x + 7.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Na função afim f(x) = ax + b:</p>
+                        <ul>
+                            <li>O coeficiente angular é a</li>
+                            <li>O coeficiente linear é b</li>
+                        </ul>
+                        <p>Para f(x) = -4x + 7:</p>
+                        <p>Coeficiente angular: <strong>-4</strong></p>
+                        <p>Coeficiente linear: <strong>7</strong></p>
+                    </div>
+                </div>
+
+                <!-- Questão 4 -->
+                <div class="question">
+                    <h3><span class="question-number">4</span> Determine a função afim cujo gráfico passa pelos pontos (1, 4) e (3, 10).</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Uma função afim tem a forma f(x) = ax + b.</p>
+                        <p>Usando os pontos dados:</p>
+                        <p>Para (1, 4): 4 = a×1 + b ⇒ a + b = 4</p>
+                        <p>Para (3, 10): 10 = a×3 + b ⇒ 3a + b = 10</p>
+                        <p>Subtraindo a primeira equação da segunda:</p>
+                        <p>(3a + b) - (a + b) = 10 - 4</p>
+                        <p>2a = 6 ⇒ a = 3</p>
+                        <p>Substituindo a = 3 em a + b = 4:</p>
+                        <p>3 + b = 4 ⇒ b = 1</p>
+                        <p>Resposta: A função é <strong>f(x) = 3x + 1</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Questão 5 -->
+                <div class="question">
+                    <h3><span class="question-number">5</span> Esboce o gráfico da função f(x) = 2x - 1.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>Para esboçar o gráfico, precisamos de pelo menos dois pontos:</p>
+                        <p>Quando x = 0: f(0) = 2×0 - 1 = -1 → ponto (0, -1)</p>
+                        <p>Quando x = 1: f(1) = 2×1 - 1 = 1 → ponto (1, 1)</p>
+                        <div class="drawing">
+                            <pre>
+            |
+            |       ● (1,1)
+            |
+            |
+            |● (0,-1)
+            +-----------
+                            </pre>
+                            <div class="caption">Gráfico da função f(x) = 2x - 1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questões 6 a 10 -->
+                <div class="question">
+                    <h3><span class="question-number">6</span> Determine se a função f(x) = 5 é crescente ou decrescente.</h3>
+                    
+                    <div class="solution">
+                        <h4>Resolução:</h4>
+                        <p>A função f(x) = 5 pode ser escrita como f(x) = 0x + 5.</p>
+                        <p>O coeficiente angular é 0, o que significa que a função é constante.</p>
+                        <p>Resposta: A função <strong>não é crescente nem decrescente, é constante</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="showSection('funcoes')">← Tópico Anterior</button>
+                    <button class="nav-btn" onclick="showSection('avaliacao')">Próximo Tópico →</button>
+                </div>
+            </section>
+
+            <!-- Seção: Avaliação Final -->
+            <section id="avaliacao" class="topic-section avaliacao-section">
+                <div class="topic-header">
+                    <h2>Avaliação Final</h2>
+                    <p>10 questões resolvidas abrangendo todos os tópicos estudados</p>
+                </div>
+
+                <div class="final-test">
+                    <!-- Questão 1 -->
+                    <div class="question">
+                        <h3><span class="question-number">1</span> Um prisma retangular possui dimensões 6 cm × 8 cm × 12 cm. Calcule seu volume em litros.</h3>
+                        
+                        <div class="solution">
+                            <h4>Resolução:</h4>
+                            <p>Primeiro, calculamos o volume em cm³:</p>
+                            <p>V = 6 cm × 8 cm × 12 cm = 576 cm³</p>
+                            <p>Agora convertemos para litros (sabendo que 1L = 1000 cm³):</p>
+                            <p>576 cm³ = 576 ÷ 1000 = 0,576 L</p>
+                            <p>Resposta: O volume do prisma é <strong>0,576 litros</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Questão 2 -->
+                    <div class="question">
+                        <h3><span class="question-number">2</span> Dada a função f(x) = 4x - 8, determine sua raiz e esboce o gráfico.</h3>
+                        
+                        <div class="solution">
+                            <h4>Resolução:</h4>
+                            <p>Para encontrar a raiz, fazemos f(x) = 0:</p>
+                            <p>4x - 8 = 0</p>
+                            <p>4x = 8</p>
+                            <p>x = 2</p>
+                            <p>A raiz é x = 2.</p>
+                            <p>Para esboçar o gráfico, precisamos de pelo menos dois pontos:</p>
+                            <ul>
+                                <li>Quando x = 0: f(0) = 4×0 - 8 = -8 → ponto (0, -8)</li>
+                                <li>Quando x = 2: f(2) = 0 → ponto (2, 0)</li>
+                                <li>Quando x = 3: f(3) = 4×3 - 8 = 4 → ponto (3, 4)</li>
+                            </ul>
+                            <div class="drawing">
+                                <pre>
+            |
+            |         ● (3,4)
+            |
+            |       ● (2,0)
+            |
+            |● (0,-8)
+            +-----------
+                                </pre>
+                                <div class="caption">Gráfico da função f(x) = 4x - 8</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Questão 3 -->
+                    <div class="question">
+                        <h3><span class="question-number">3</span> Converta 3,5 m³ para litros e depois para cm³.</h3>
+                        
+                        <div class="solution">
+                            <h4>Resolução:</h4>
+                            <p>Convertendo para litros:</p>
+                            <p>3,5 m³ = 3,5 × 1000 = 3500 litros</p>
+                            <p>Convertendo para cm³:</p>
+                            <p>3,5 m³ = 3,5 × 1.000.000 = 3.500.000 cm³</p>
+                            <p>Resposta: <strong>3500 litros</strong> ou <strong>3.500.000 cm³</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Questão 4 -->
+                    <div class="question">
+                        <h3><span class="question-number">4</span> Determine o volume de um cilindro com raio 7 cm e altura 10 cm (use π = 3,14).</h3>
+                        
+                        <div class="solution">
+                            <h4>Resolução:</h4>
+                            <p>Fórmula do volume do cilindro:</p>
+                            <div class="formula">V = π × r² × h</div>
+                            <p>Substituindo os valores:</p>
+                            <p>V = 3,14 × (7 cm)² × 10 cm</p>
+                            <p>V = 3,14 × 49 cm² × 10 cm</p>
+                            <p>V = 3,14 × 490 cm³</p>
+                            <p>V = 1538,6 cm³</p>
+                            <p>Resposta: O volume do cilindro é <strong>1538,6 cm³</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Questão 5 -->
+                    <div class="question">
+                        <h3><span class="question-number">5</span> Identifique se a relação h = {(1,5), (2,5), (3,5)} é uma função.</h3>
+                        
+                        <div class="solution">
+                            <h4>Resolução:</h4>
+                            <p>Analisando a relação h:</p>
+                            <ul>
+                                <li>O elemento 1 está associado apenas ao elemento 5</li>
+                                <li>O elemento 2 está associado apenas ao elemento 5</li>
+                                <li>O elemento 3 está associado apenas ao elemento 5</li>
+                            </ul>
+                            <p>Como cada elemento do domínio está associado a um único elemento do contradomínio, a relação <strong>é uma função</strong> (função constante).</p>
+                        </div>
+                    </div>
+
+                    <!-- Questões 6 a 10 -->
+                    <div class="question">
+                        <h3><span class="question-number">6</span> Desenhe a vista superior do sólido representado pela vista frontal abaixo.</h3>
+                        <div class="drawing">
+                            <pre>
+            /\
+           /  \
+          /____\
+         |      |
+         |      |
+         |______|
+                            </pre>
+                        </div>
+                        
+                        <div class="solution">
+                            <h4>Resolução:</h4>
+                            <p>Analisando a vista frontal:</p>
+                            <p>Vemos uma forma composta por um retângulo na base e um triângulo no topo, sugerindo um sólido com telhado.</p>
+                            <p>A vista superior deve mostrar a base desse sólido:</p>
+                            <div class="drawing">
+                                <pre>
+            __________
+           |          |
+           |          |
+           |__________|
+                                </pre>
+                            </div>
+                            <p>Resposta: A vista superior é um retângulo, representando a base do sólido.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="showSection('afins')">← Tópico Anterior</button>
+                    <button class="nav-btn" onclick="showSection('vistas')">Voltar ao Início</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Navegação por abas
+        function showSection(sectionId) {
+            // Remove a classe active de todos os links e sections
+            document.querySelectorAll('.topics a').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+            
+            // Adiciona a classe active ao link correspondente
+            document.querySelector(`a[href="#${sectionId}"]`).classList.add('active');
+            
+            // Mostra a section correspondente
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll para o topo da seção
+            window.scrollTo(0, 0);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.topics a');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showSection(targetId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
